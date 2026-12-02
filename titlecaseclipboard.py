@@ -33,9 +33,11 @@ def main():
         inputtext = ' '.join(argv)
         inputtext = inputtext.strip()
 
-    outputtext = titlecase(inputtext.casefold())
+    outputtext = re.sub(':', ' -', inputtext)
+    outputtext = re.sub('_', ' ', outputtext)
     outputtext = re.sub(r'\n', ' ', outputtext)
     outputtext = re.sub(r' {2,}', ' ', outputtext)
+    outputtext = titlecase(outputtext.casefold())
 
     if clipboard:
         pyperclip.copy(outputtext)
